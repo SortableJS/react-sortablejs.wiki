@@ -119,7 +119,7 @@ const SortableList = ({ items }) => {
             {listItems}
         </Sortable>
     );
-}
+};
 
 export default SortableList;
 ```
