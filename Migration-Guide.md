@@ -1,7 +1,7 @@
 ### Usage
 **v0.x**
 
-An example of controlled component in v0.x:
+An example of Controlled Component in v0.x:
 ```jsx
 import React from 'react';
 import Sortable from 'react-sortablejs';
@@ -47,7 +47,7 @@ export default Sortable(sortableOptions)(SortableList);
 
 **v1.0**
 
-From v1.0, you can use the `onChange` method to change state for a controlled component:
+From v1.0, you can use the `onChange` method to manage state for a Controlled Component:
 
 ```jsx
 import React from 'react';
@@ -97,7 +97,7 @@ class SortableList extends React.Component {
 export default SortableList;
 ```
 
-Alternatively, you can write a Uncontrolled Functional Component if you don't care about the state change.
+Alternatively, you can write a simple functional component if you don't care about the state change.
 ```jsx
 import React from 'react';
 import Sortable from 'react-sortablejs';
