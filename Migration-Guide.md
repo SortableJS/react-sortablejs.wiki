@@ -1,7 +1,7 @@
 ### Usage
 **v0.x**
 
-An example of Controlled Component in v0.x:
+Here is an example of controlled component that was used in v0.x:
 ```jsx
 import React from 'react';
 import Sortable from 'react-sortablejs';
@@ -47,7 +47,7 @@ export default Sortable(sortableOptions)(SortableList);
 
 **v1.0**
 
-From v1.0, you can use the `onChange` method to manage state for a Controlled Component:
+From v1 release, you can use the `onChange` method to manage state for a controlled component:
 
 ```jsx
 import React from 'react';
@@ -97,7 +97,7 @@ class SortableList extends React.Component {
 export default SortableList;
 ```
 
-Alternatively, you can write a simple functional component if you don't care about the state change.
+Alternatively, you can write a simple functional component if you don't need to manage state:
 ```jsx
 import React from 'react';
 import Sortable from 'react-sortablejs';
@@ -115,6 +115,36 @@ const SortableList = ({ items }) => {
         <Sortable
             options={options}
             tag="ul"
+        >
+            {listItems}
+        </Sortable>
+    );
+};
+
+export default SortableList;
+```
+
+If necessary, call the method passed from parent component to update the changes:
+```jsx
+import React from 'react';
+import Sortable from 'react-sortablejs';
+
+// Functional Component
+const SortableList = ({ items, onChange }) => {
+    const listItems = items.map((val, key) => (
+        <li key={key} data-id={val}>List Item: {val}</li>
+    ));
+    const options = {
+        // See Sortable options at https://github.com/RubaXa/Sortable#options
+    };
+
+    return (
+        <Sortable
+            options={options}
+            tag="ul"
+            onChange={(order) => {
+                onChange(order);
+            }}
         >
             {listItems}
         </Sortable>
