@@ -33,9 +33,7 @@ class SortableList extends React.Component {
         ));
 
         return (
-            <div>
-                <ul ref="list">{items}</ul>
-            </div>
+            <ul ref="list">{items}</ul>
         );
     }
 }
@@ -71,31 +69,56 @@ class SortableList extends React.Component {
         };
 
         return (
-            <div>
-                <Sortable
-                    // Sortable options
-                    options={options}
+            <Sortable
+                // Sortable options
+                options={options}
 
-                    // [Optional] Use ref to get the sortable instance
-                    ref={(c) => {
-                        if (c) {
-                            this.sortable = c.sortable;
-                        }
-                    }}
+                // [Optional] Use ref to get the sortable instance
+                ref={(c) => {
+                    if (c) {
+                        this.sortable = c.sortable;
+                    }
+                }}
 
-                    // [Optional] A tag to specify the wrapping element. Defaults to "div".
-                    tag="ul"
+                // [Optional] A tag to specify the wrapping element. Defaults to "div".
+                tag="ul"
 
-                    // The onChange method is necessary for a Controlled Component
-                    onChange={(order, sortable) => {
-                        this.setState({ items: order });
-                    }}
-                >
-                    {listItems}
-                </Sortable>
-            </div>
+                // The onChange method is necessary for a Controlled Component
+                onChange={(order, sortable) => {
+                    this.setState({ items: order });
+                }}
+            >
+                {listItems}
+            </Sortable>
         );
     }
+}
+
+export default SortableList;
+```
+
+Alternatively, you can write a Uncontrolled Functional Component if you don't care about the state change.
+```jsx
+import React from 'react';
+import Sortable from 'react-sortablejs';
+
+// Functional Component
+const SortableList = ({ items }) => {
+    const listItems = items.map((val, key) => (
+        <li key={key} data-id={val}>List Item: {val}</li>
+    ));
+    const options = {
+        // See Sortable options at https://github.com/RubaXa/Sortable#options
+    };
+
+    return (
+        <Sortable
+            options={options}
+            tag="ul"
+        >
+            {listItems}
+        </Sortable>
+    );
 }
 
 export default SortableList;
