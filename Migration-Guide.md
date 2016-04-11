@@ -47,7 +47,7 @@ export default Sortable(sortableOptions)(SortableList);
 
 **v1.0**
 
-From v1 release, you can use the `onChange` method to manage state for a controlled component:
+From the v1 release, you can use the `onChange` method to manage state for a controlled component:
 
 ```jsx
 import React from 'react';
@@ -124,13 +124,13 @@ const SortableList = ({ items }) => {
 export default SortableList;
 ```
 
-If necessary, call the method passed from parent component to update the changes:
+If necessary, call a method (e.g. `onChangeItems`) passed from parent component to update latest changes:
 ```jsx
 import React from 'react';
 import Sortable from 'react-sortablejs';
 
 // Functional Component
-const SortableList = ({ items, onChange }) => {
+const SortableList = ({ items, onChangeItems }) => {
     const listItems = items.map((val, key) => (
         <li key={key} data-id={val}>List Item: {val}</li>
     ));
@@ -143,7 +143,7 @@ const SortableList = ({ items, onChange }) => {
             options={options}
             tag="ul"
             onChange={(order) => {
-                onChange(order);
+                onChangeItems(order);
             }}
         >
             {listItems}
