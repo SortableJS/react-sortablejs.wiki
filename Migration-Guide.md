@@ -58,6 +58,7 @@ import Sortable from 'react-sortablejs';
 
 // Functional Component
 const SortableList = ({ items }) => {
+    let sortable = null;
     const listItems = items.map((val, key) => (<li key={key} data-id={val}>List Item: {val}</li>));
     const options = {
         // See Sortable options at https://github.com/RubaXa/Sortable#options
@@ -70,7 +71,6 @@ const SortableList = ({ items }) => {
                 options={options}
 
                 // [Optional] Use ref to get the sortable instance
-                // https://facebook.github.io/react/docs/more-about-refs.html#the-ref-callback-attribute
                 ref={(c) => {
                     if (c) {
                         sortable = c.sortable;
