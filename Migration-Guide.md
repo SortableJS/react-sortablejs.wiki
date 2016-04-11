@@ -5,14 +5,8 @@ import React from 'react';
 import Sortable from 'react-sortablejs';
 
 class SortableList extends React.Component {
-    static propTypes = {
-        items: React.PropTypes.array
-    };
-    static defaultProps = {
-        items: []
-    };
     state = {
-        items: this.props.items
+        items: [1, 2, 3, 4, 5, 6]
     };
 
     handleStart(evt) { // Dragging started
@@ -52,45 +46,55 @@ export default Sortable(sortableOptions)(SortableList);
 ```
 
 **v1.0**
+
+From v1.0, you have to add a `onChange` method for a controlled component:
+
 ```jsx
 import React from 'react';
 import Sortable from 'react-sortablejs';
 
-// Functional Component
-const SortableList = ({ items }) => {
-    let sortable = null;
-    const listItems = items.map((val, key) => (
-        <li key={key} data-id={val}>List Item: {val}</li>
-    ));
-    const options = {
-        // See Sortable options at https://github.com/RubaXa/Sortable#options
+class SortableList extends React.Component {
+    state = {
+        items: [1, 2, 3, 4, 5, 6]
     };
 
-    return (
-        <div>
-            <Sortable
-                // Sortable options
-                options={options}
+    sortable = null;
 
-                // [Optional] Use ref to get the sortable instance
-                ref={(c) => {
-                    if (c) {
-                        sortable = c.sortable;
-                    }
-                }}
+    render() {
+        const listItems = items.map((val, key) => (
+            <li key={key} data-id={val}>List Item: {val}</li>
+        ));
+        const options = {
+            // See Sortable options at https://github.com/RubaXa/Sortable#options
+        };
 
-                // [Optional] A tag to specify the wrapping element. Defaults to "div".
-                tag="ul"
-            >
-                {listItems}
-            </Sortable>
-        </div>
-    );
-};
+        return (
+            <div>
+                <Sortable
+                    // Sortable options
+                    options={options}
 
-SortableList.propTypes = {
-    items: React.PropTypes.array
-};
+                    // [Optional] Use ref to get the sortable instance
+                    ref={(c) => {
+                        if (c) {
+                            this.sortable = c.sortable;
+                        }
+                    }}
+
+                    // [Optional] A tag to specify the wrapping element. Defaults to "div".
+                    tag="ul"
+
+                    // The onChange method is necessary for a Controlled Component
+                    onChange={(order, sortable) => {
+                        this.setState({ items: order });
+                    }}
+                >
+                    {listItems}
+                </Sortable>
+            </div>
+        );
+    }
+}
 
 export default SortableList;
 ```
