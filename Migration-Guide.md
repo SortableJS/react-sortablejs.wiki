@@ -1,5 +1,7 @@
 ### Usage
 **v0.x**
+
+An example of controlled component in v0.x:
 ```jsx
 import React from 'react';
 import Sortable from 'react-sortablejs';
@@ -47,7 +49,7 @@ export default Sortable(sortableOptions)(SortableList);
 
 **v1.0**
 
-From v1.0, you have to add a `onChange` method for a controlled component:
+From v1.0, you can use the `onChange` method to change state for a controlled component:
 
 ```jsx
 import React from 'react';
