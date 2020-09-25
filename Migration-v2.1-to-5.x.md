@@ -1,5 +1,3 @@
-# Migration v2.1 to 5.x
-
 Welcome. I'm sure you're hear because something doesn't work.
 
 If you believe something is missing or that you're still in a pickle, feel free to raise an issue.
